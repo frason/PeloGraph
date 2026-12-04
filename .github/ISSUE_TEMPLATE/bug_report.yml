@@ -1,0 +1,30 @@
+name: Beta bug report
+description: Report a reproducible problem with PeloGraph.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: PeloGraph version
+      placeholder: 0.1.0-beta.1
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Device and software
+      description: Bike/tablet model, Android version, and Grupetto version. Do not include serial numbers or account information.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and expected behavior
+      description: What did you do, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional screenshot or error
+      description: Remove any personal workout data or account details before attaching.

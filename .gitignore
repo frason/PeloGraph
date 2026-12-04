@@ -1,0 +1,21 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Local credentials, signing material, and release output
+.release/
+dist/
+*.jks
+*.keystore
+*.p12
+signing.properties
+.env
+.env.*
+
+# Personal development artifacts and installed agent skills
+artifacts/
+.agents/
+skills-lock.json

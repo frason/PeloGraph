@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+// Local signing configuration is never checked in. CI can provide the same values
+// through environment variables; no credentials belong in Gradle source or logs.
+def signingFile = rootProject.file('.release/signing.properties')
+def releaseSigning = new Properties()
+if (signingFile.exists()) signingFile.withInputStream { releaseSigning.load(it) }
+def signingValue = { String name -> System.getenv(name) ?: releaseSigning.getProperty(name) }
+def signingKeys = ['PELOGRAPH_KEYSTORE', 'PELOGRAPH_STORE_PASSWORD', 'PELOGRAPH_KEY_ALIAS', 'PELOGRAPH_KEY_PASSWORD']
+def canSignRelease = signingKeys.every { signingValue(it) }
+
+android {
+    namespace 'com.pelograph'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.pelograph'
+        minSdk 24
+        targetSdk 35
+        versionCode 2
+        versionName '0.1.0-beta.1'
+    }
+    signingConfigs {
+        if (canSignRelease) {
+            release {
+                storeFile rootProject.file(signingValue('PELOGRAPH_KEYSTORE'))
+                storePassword signingValue('PELOGRAPH_STORE_PASSWORD')
+                keyAlias signingValue('PELOGRAPH_KEY_ALIAS')
+                keyPassword signingValue('PELOGRAPH_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            if (canSignRelease) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
