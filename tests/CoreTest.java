@@ -37,6 +37,7 @@ public class CoreTest {
     near(s.max[0], 200);
     near(s.powerSeconds[0], 2);
     near(s.powerSeconds[3], 2);
+    check(Session.zone(110, Double.NaN, Session.POWER) == -1);
     check(Session.zone(110, 200, Session.POWER) == 0);
     check(Session.zone(110.1, 200, Session.POWER) == 1);
     Session gap = new Session(200, 190);

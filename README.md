@@ -58,7 +58,7 @@ Open a [bug report](https://github.com/frason/PeloGraph/issues/new?template=bug_
 
 ## Build from source
 
-Requires JDK 17+ and Android SDK Platform 35 / Build Tools 35.0.0. Configure `ANDROID_HOME` or an untracked `local.properties` file with `sdk.dir`.
+Requires JDK 21 and Android SDK Platform 35 / Build Tools 35.0.0. Configure `ANDROID_HOME` or an untracked `local.properties` file with `sdk.dir`.
 
 ```sh
 ./scripts/test-core.sh

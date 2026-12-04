@@ -408,7 +408,7 @@ public final class MainActivity extends Activity {
         text(
             recording
                 ? "Display changes apply during your session. Stop to change sensor or zone"
-                      + " settings."
+                    + " settings."
                 : "Zone boundaries are fixed. Settings are saved; recorded sessions are not.",
             12,
             MUTED));
@@ -429,11 +429,11 @@ public final class MainActivity extends Activity {
             double f = Double.parseDouble(power.getText().toString()),
                 h = Double.parseDouble(hr.getText().toString());
             String a = address.getText().toString().trim();
-            if (f < 1 || f > 2000) {
+            if (!Double.isFinite(f) || f < 1 || f > 2000) {
               power.setError("Enter FTP from 1 to 2000 watts");
               return;
             }
-            if (h < 50 || h > 250) {
+            if (!Double.isFinite(h) || h < 50 || h > 250) {
               hr.setError("Enter maximum HR from 50 to 250 BPM");
               return;
             }

@@ -36,7 +36,7 @@ public final class Session {
   }
 
   public static int zone(double value, double base, double[] bounds) {
-    if (!Double.isFinite(value) || base <= 0) return -1;
+    if (!Double.isFinite(value) || !Double.isFinite(base) || base <= 0) return -1;
     int i = 0;
     while (i < bounds.length && value > base * bounds[i]) i++;
     return i;
