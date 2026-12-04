@@ -74,3 +74,7 @@ For a signed beta build, see [release instructions](docs/RELEASING.md). Debug bu
 PeloGraph is a separate app that depends on Grupetto for telemetry. Thanks to the [Grupetto](https://github.com/doudar/grupetto) and [OpenPelo](https://github.com/doudar/Openpelo) projects. [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 This project is independent of Peloton Interactive and is not affiliated with or endorsed by Peloton.
+
+## License
+
+PeloGraph's original source code is available under the [MIT License](LICENSE). Third-party build tools retain their own licenses.
