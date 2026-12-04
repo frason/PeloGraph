@@ -11,6 +11,10 @@ public class FeedProbe {
         new DirCon(
             args[0],
             new DirCon.Listener() {
+              public void heartRate(double bpm) {
+                System.out.println("Separate heart rate BPM: " + bpm);
+              }
+
               public void status(String s) {
                 System.out.println(s);
               }

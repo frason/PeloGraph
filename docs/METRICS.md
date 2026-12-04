@@ -2,13 +2,13 @@
 
 ## Sources and units
 
-PeloGraph subscribes to Grupetto's DirCon service on TCP 8081 and the FTMS Indoor Bike Data characteristic (`2AD2`). It reads power (W), heart rate (BPM), cadence (RPM), and resistance (whole bike levels, displayed as %). Grupetto's resistance encoding is specific to this integration; PeloGraph is not a general FTMS trainer client.
+PeloGraph subscribes to Grupetto's DirCon service on TCP 8081 and the FTMS Indoor Bike Data characteristic (`2AD2`), plus the optional Heart Rate Measurement characteristic (`2A37`). It reads power (W), heart rate (BPM), cadence (RPM), and resistance (whole bike levels, displayed as %). Grupetto's resistance encoding is specific to this integration; PeloGraph is not a general FTMS trainer client.
 
 ## Current display
 
 Power uses the arithmetic mean of valid received samples in the preceding three seconds. Its number, zone color, and zone-position marker use that same result. HR, cadence, and resistance show the latest reading. A sensor that is absent or stale is displayed as a dash.
 
-The last notification remains valid for up to three seconds. After that, readings are missing until the feed resumes. Rolling power also expires individual samples after three seconds.
+Bike and HR notifications expire independently after three seconds. HR can arrive embedded in the bike packet or through the separate characteristic. A missing optional HR service does not interrupt bike metrics; subscription is retried periodically so a monitor can connect after startup. After that, readings are missing until the feed resumes. Rolling power also expires individual samples after three seconds.
 
 ## Recording and averages
 

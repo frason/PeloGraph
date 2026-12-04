@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.2
+
+- Fix missing HR on Grupetto versions that send Heart Rate Measurement separately from Indoor Bike Data.
+- Support both 8-bit and 16-bit HR notifications and continue supporting embedded HR.
+- Retry the optional HR subscription when a monitor is connected after app startup.
+- Expire HR and bike metrics independently so neither feed keeps stale readings alive.
+- Verified live HR on an original Bike with Grupetto v0.0.43.
+
 ## 0.1.0-beta.1
 
 First beta candidate:

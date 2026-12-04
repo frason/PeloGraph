@@ -6,7 +6,7 @@
 - Grupetto installed, reading the bike's sensors, and broadcasting through DirCon on TCP port 8081.
 - OpenPelo connected through authorized Android debugging for installation.
 
-The beta has been tested on one original Bike (PLTN_RB1VO, Android API 30). Other models and firmware combinations remain unverified. The exact tested Grupetto version was not recorded, so there is no verified minimum version yet.
+The beta has been tested on one original Bike (PLTN_RB1VO, Android API 30). Other models and firmware combinations remain unverified. Heart-rate relay through the separate network HR characteristic was verified with Grupetto v0.0.43. This is a verified combination, not a minimum-version claim.
 
 PeloGraph's installation does not require a firmware reset. Follow OpenPelo's current connection instructions for your existing setup; do not reset your Bike just to install this APK.
 

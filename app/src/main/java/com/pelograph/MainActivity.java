@@ -25,6 +25,7 @@ public final class MainActivity extends Activity {
   private final Graph[] graphs = new Graph[4];
   private final ZoneGauge[] zoneGauges = new ZoneGauge[2];
   private final RollingPower rollingPower = new RollingPower();
+  private final LiveMetrics liveMetrics = new LiveMetrics();
   private static final int VIEW_BOTH = 0, VIEW_CURRENT = 1, VIEW_TIMELINE = 2;
   private final boolean[] timelineVisible = {true, true, true, true};
   private final LinearLayout[] metricCards = new LinearLayout[4];
@@ -213,6 +214,7 @@ public final class MainActivity extends Activity {
     current = missing();
     lastSample = 0;
     rollingPower.clear();
+    liveMetrics.clear();
     if (demo) {
       connection = "DEMO · simulated sensors";
       return;
@@ -228,7 +230,15 @@ public final class MainActivity extends Activity {
                   current = values;
                   lastSample = SystemClock.elapsedRealtime();
                   rollingPower.add(lastSample, values[0]);
+                  liveMetrics.bike(lastSample, values);
                   connection = "Grupetto · live";
+                });
+              }
+
+              public void heartRate(double bpm) {
+                handler.post(() -> {
+                  if (token != generation || destroyed) return;
+                  liveMetrics.heartRate(SystemClock.elapsedRealtime(), bpm);
                 });
               }
 
@@ -258,19 +268,23 @@ public final class MainActivity extends Activity {
                 };
             lastSample = now;
             rollingPower.add(now, current[0]);
+            liveMetrics.bike(now, current);
           }
           boolean fresh = lastSample > 0 && now - lastSample <= 3000;
-          double[] values = fresh ? current : missing();
+          double[] values = liveMetrics.values(now);
+          boolean heartFresh = Double.isFinite(values[1]);
           if (session != null && session.running) session.add((now - started) / 1000.0, values);
           status.setText(
               demo
                   ? "DEMO · simulated sensors"
                   : fresh
-                      ? "Grupetto · live" + (Double.isNaN(current[1]) ? " · HR unavailable" : "")
-                      : connection.equals("Grupetto · live")
-                          ? "Connection lost · waiting for data"
-                          : connection);
-          status.setTextColor(demo ? 0xffe6cc69 : fresh ? GREEN : MUTED);
+                      ? "Grupetto · live" + (Double.isNaN(values[1]) ? " · HR unavailable" : "")
+                      : heartFresh
+                          ? "Grupetto · HR live · bike data unavailable"
+                          : connection.equals("Grupetto · live")
+                              ? "Connection lost · waiting for data"
+                              : connection);
+          status.setTextColor(demo ? 0xffe6cc69 : fresh || heartFresh ? GREEN : MUTED);
           for (int i = 0; i < 4; i++) {
             double displayed = i == 0 && fresh ? rollingPower.average(now) : values[i];
             readings[i].setText(format(displayed));
@@ -331,7 +345,7 @@ public final class MainActivity extends Activity {
   private void begin() {
     session = new Session(ftp, maxHr);
     started = SystemClock.elapsedRealtime();
-    session.add(0, lastSample > 0 && started - lastSample <= 3000 ? current : missing());
+    session.add(0, liveMetrics.values(started));
     start.setText("Stop session");
     review.setEnabled(false);
   }

@@ -4,7 +4,7 @@
 
 PeloGraph turns Grupetto's sensor feed into large current readings and full-session graphs. Start the timer, ride, and review your effort when you stop.
 
-**Status: 0.1.0-beta.1 — early beta, tested on one original Bike running Android 11.**
+**Status: 0.1.0-beta.2 — early beta, tested on one original Bike running Android 11.**
 
 ## What it does
 
@@ -19,7 +19,7 @@ PeloGraph turns Grupetto's sensor feed into large current readings and full-sess
 
 ## Install the beta
 
-1. Download `PeloGraph-0.1.0-beta.1.apk` from [Releases](https://github.com/frason/PeloGraph/releases).
+1. Download `PeloGraph-0.1.0-beta.2.apk` from [Releases](https://github.com/frason/PeloGraph/releases).
 2. Have [Grupetto](https://github.com/doudar/grupetto) installed and reading your Bike's sensors. Enable its **DirCon / network broadcasting** feature. Older versions may not provide this feed or relay HR.
 3. Connect your Bike to [OpenPelo](https://github.com/doudar/Openpelo), choose **Install local APK**, and select the downloaded file.
 4. Open **PeloGraph** on the Bike. Enter your FTP and maximum HR in Settings. Leave the host as **127.0.0.1** when both apps run on the same tablet.

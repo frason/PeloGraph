@@ -15,11 +15,11 @@ if [[ ! -f "$release_apk" ]]; then
   exit 1
 fi
 mkdir -p dist
-cp "$release_apk" dist/PeloGraph-0.1.0-beta.1.apk
+cp "$release_apk" dist/PeloGraph-0.1.0-beta.2.apk
 python3 - <<'PY'
 from pathlib import Path
 import hashlib
-p=Path('dist/PeloGraph-0.1.0-beta.1.apk')
+p=Path('dist/PeloGraph-0.1.0-beta.2.apk')
 Path('dist/SHA256SUMS').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n')
 PY
-printf 'Release output: dist/PeloGraph-0.1.0-beta.1.apk\n'
+printf 'Release output: dist/PeloGraph-0.1.0-beta.2.apk\n'

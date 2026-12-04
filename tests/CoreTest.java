@@ -25,6 +25,31 @@ public class CoreTest {
       throw new AssertionError();
     } catch (IOException expected) {
     }
+    near(DirCon.decodeHeartRate(new byte[] {0, 73}), 73);
+    near(DirCon.decodeHeartRate(new byte[] {1, 44, 1}), 300);
+    check(Double.isNaN(DirCon.decodeHeartRate(new byte[] {0, 0})));
+    check(Double.isNaN(DirCon.decodeHeartRate(new byte[] {4, 73})));
+    try {
+      DirCon.decodeHeartRate(new byte[] {1, 44});
+      throw new AssertionError();
+    } catch (IOException expected) {
+    }
+    LiveMetrics live = new LiveMetrics();
+    live.bike(0, new double[] {100, Double.NaN, 80, 25});
+    live.heartRate(500, 73);
+    near(live.values(1000)[1], 73);
+    near(live.values(1000)[0], 100);
+    live.bike(1000, new double[] {110, Double.NaN, 81, 25});
+    near(live.values(1000)[1], 73);
+    live.heartRate(4000, 75);
+    check(Double.isNaN(live.values(4000)[0]));
+    near(live.values(4000)[1], 75);
+    live.bike(7000, new double[] {120, Double.NaN, 82, 25});
+    check(Double.isNaN(live.values(7000)[1]));
+    live.bike(8000, new double[] {120, 90, 82, 25});
+    near(live.values(8000)[1], 90);
+    live.clear();
+    check(Double.isNaN(live.values(8000)[1]));
     Session s = new Session(200, 190);
     s.add(0, new double[] {100, 140, 80, 26});
     s.add(2, new double[] {200, Double.NaN, 90, 30});

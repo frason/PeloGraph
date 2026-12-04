@@ -6,6 +6,7 @@ This is an honest record of coverage, not a claim of broad device compatibility.
 
 - Debug implementation installed/launched on an original PLTN_RB1VO Bike, Android API 30.
 - Same-tablet connection to Grupetto at 127.0.0.1.
+- Separate HR feed on Grupetto v0.0.43 verified against the monitor reading in the overlay.
 - Live power/cadence/resistance data; a recorded session with changing power and cadence.
 - Start/Stop, summary, graphs, timeline averages, and zone-display layout.
 - Current-only, timeline-only, combined mode, hidden-timeline reflow, and empty-timeline state.
@@ -18,7 +19,7 @@ This is an honest record of coverage, not a claim of broad device compatibility.
 ## Still needed from beta testers
 
 - Install and exercise the release-signed APK on a clean tablet installation.
-- Heart-rate relay using a connected monitor, including reconnection.
+- Physical HR-monitor loss/reconnection; initial live relay is now verified.
 - Feed-loss/recovery behavior on a physical Bike, including Grupetto stopping/restarting.
 - A longer ride to check heat, redraw performance, and memory use.
 - Other Bike generations, firmware versions, and Grupetto versions; record exact versions.
